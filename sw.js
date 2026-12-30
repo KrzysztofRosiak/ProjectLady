@@ -1,4 +1,4 @@
-const V='ona27-95a90ccb47',F=['./','manifest.webmanifest','ikona-180.png','ikona-192.png','ikona-512.png','outfit-latin.woff2','outfit-latin-ext.woff2','figtree-latin.woff2','figtree-latin-ext.woff2'];
+const V='ona27-cce87f3a39',F=['./','manifest.webmanifest','ikona-180.png','ikona-192.png','ikona-512.png','outfit-latin.woff2','outfit-latin-ext.woff2','figtree-latin.woff2','figtree-latin-ext.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ona27-')&&x!=V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* strona: najpierw sieć (do 3 s), potem zapisana kopia; reszta: zapisana kopia */
